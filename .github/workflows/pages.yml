@@ -18,6 +18,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Decode icons
+        run: |
+          python3 - <<'PY'
+          import base64, pathlib
+          src = pathlib.Path('icons-b64')
+          for p in src.glob('*.b64'):
+              out = pathlib.Path(p.name[:-4])
+              out.write_bytes(base64.b64decode(p.read_text()))
+              print('wrote', out, out.stat().st_size, 'bytes')
+          PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
